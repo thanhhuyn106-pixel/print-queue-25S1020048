@@ -22,6 +22,16 @@ def xem_hang_doi():
         tong_trang += lenh["so_trang"]
     return tong_trang
 def in_tiep():
-    pass
+    global giay_con
+    if len(hang_doi) == 0:
+        return -1
+    so_trang_can = hang_doi[0]["so_trang"]
+    if so_trang_can > giay_con:
+        return -1
+    lenh_dau = hang_doi.pop(0)
+    giay_con -= so_trang_can
+    tien_in = so_trang_can * GIA_TRANG
+    print(f"Da in lenh cua SV {lenh_dau['ma_sv']} ({so_trang_can} trang) - Tien in: {tien_in}")
+    return tien_in
 if __name__ == "__main__":
     print("Hàng đợi in phòng máy")
