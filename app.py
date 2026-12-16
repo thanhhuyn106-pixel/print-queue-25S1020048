@@ -4,7 +4,14 @@ giay_con = 30
 hang_doi = []  # mỗi lệnh in: {"ma_sv": ..., "so_trang": ...}, theo thứ tự gửi
 
 def gui_lenh_in(ma_sv, so_trang):
-    pass
+    if not isinstance(so_trang, int) or isinstance(so_trang, bool):
+        return False
+    if so_trang < 1 or so_trang > TRANG_TOI_DA:
+        return False
+    if any(lenh["ma_sv"] == ma_sv for lenh in hang_doi):
+        return False
+    hang_doi.append({"ma_sv": ma_sv, "so_trang": so_trang})
+    return True
 def xem_hang_doi():
     pass
 def in_tiep():
