@@ -13,7 +13,14 @@ def gui_lenh_in(ma_sv, so_trang):
     hang_doi.append({"ma_sv": ma_sv, "so_trang": so_trang})
     return True
 def xem_hang_doi():
-    pass
+    if not hang_doi:
+        print("Hang doi in dang trong.")
+        return 0
+    tong_trang = 0
+    for idx, lenh in enumerate(hang_doi, start=1):
+        print(f"{idx}. Ma SV: {lenh['ma_sv']} - So trang: {lenh['so_trang']}")
+        tong_trang += lenh["so_trang"]
+    return tong_trang
 def in_tiep():
     pass
 if __name__ == "__main__":
